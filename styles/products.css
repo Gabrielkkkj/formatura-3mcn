@@ -1,0 +1,28 @@
+.category-section + .category-section { margin-top: 43px; }
+.category-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 17px; }
+.category-heading h3 { margin: 0; font-family: "Fraunces", serif; font-size: 23px; }
+.category-heading span { color: var(--muted); font-size: 10px; }
+.product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.product-card { overflow: hidden; background: #fffdf8; border: 1px solid var(--line); border-radius: 9px; }
+.product-photo-wrap { position: relative; height: 185px; overflow: hidden; background: #ead5af; }
+.product-photo { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .35s ease; }
+.product-card:hover .product-photo { transform: scale(1.035); }
+.photo-unavailable { display: grid; place-items: center; background: radial-gradient(circle at 25% 30%, #f6d997, transparent 30%), #e8bd75; }
+.photo-unavailable::after { content: "feito com carinho ✦"; color: #68452c; font-family: "Fraunces", serif; font-size: 19px; transform: rotate(-7deg); }
+.category-badge, .availability-badge { position: absolute; left: 12px; top: 12px; padding: 7px 10px; border-radius: 3px; color: var(--green); background: #fffdf0; font-size: 9px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.availability-badge { color: white; background: #55584f; }
+.product-info { padding: 17px; }
+.product-title-row { display: flex; align-items: start; justify-content: space-between; gap: 10px; }
+.product-title-row h3 { margin: 0; font-family: "Fraunces", serif; font-size: 19px; line-height: 1.15; }
+.product-spark { color: var(--orange); font-size: 17px; }
+.product-info > p { min-height: 37px; margin: 8px 0 15px; color: var(--muted); font-size: 11px; line-height: 1.55; }
+.field-label, .quantity-label { color: var(--muted); font-size: 10px; font-weight: 600; }
+.variant-select { width: 100%; min-height: 38px; margin-top: 6px; padding: 0 30px 0 10px; border: 1px solid var(--line); border-radius: 4px; color: var(--ink); background: #fff; font-size: 10px; }
+.product-actions { display: flex; align-items: center; gap: 8px; margin-top: 13px; }
+.quantity-label { font-size: 0; }.quantity-label::after { content: "Qtd."; font-size: 10px; }
+.quantity-input { width: 45px; height: 39px; padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; text-align: center; font-size: 12px; }
+.add-button { flex: 1; min-height: 39px; padding: 0 7px; color: white; background: var(--orange); font-size: 10px; line-height: 1.15; }
+.add-button:hover { background: #cf5933; }.add-button:disabled { color: #f1eee5; background: #93958d; cursor: not-allowed; transform: none; }
+.is-sold-out .product-photo { filter: grayscale(.55); }
+@media (max-width: 900px) { .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .product-grid { grid-template-columns: 1fr; gap: 13px; }.product-card { display: grid; grid-template-columns: 38% 1fr; }.product-photo-wrap { height: 100%; min-height: 245px; }.product-info { padding: 14px; }.product-title-row h3 { font-size: 17px; }.product-info > p { min-height: 0; font-size: 10px; }.category-section + .category-section { margin-top: 34px; } }
