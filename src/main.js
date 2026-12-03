@@ -12,27 +12,23 @@ app.innerHTML = `
   <main>
     <section class="hero" id="inicio" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span></span> Uma turma, muitos sonhos</p>
-        <h1 id="hero-title">${storeConfig.headline}</h1>
-        <p class="hero-message">${storeConfig.message}</p>
-        <a class="button button-dark" href="#cardapio">Ver o cardápio <span aria-hidden="true">↓</span></a>
-        <div class="hero-note"><span class="note-star" aria-hidden="true">✳</span><span>Feito com carinho<br />pela turma <b>${storeConfig.className}</b></span></div>
+        <p class="eyebrow"><span></span> Formatura ${storeConfig.className}</p>
+        <h1 id="hero-title">${storeConfig.message}</h1>
+        <p class="hero-message">Escolha seus favoritos e ajude a nossa turma a chegar lá.</p>
+        <a class="button button-primary" href="#cardapio">Ver cardápio <span aria-hidden="true">↓</span></a>
       </div>
-      <div class="hero-art" aria-label="Ilustração de salgados e doces da formatura">
-        <div class="art-sun"></div>
-        <div class="art-label">feito pela<br />turma <b>${storeConfig.className}</b></div>
-        <div class="snack snack-coxinha" aria-hidden="true">🥟</div>
-        <div class="snack snack-brigadeiro" aria-hidden="true">🍫</div>
-        <div class="snack snack-pastel" aria-hidden="true">🥐</div>
-        <div class="art-confetti confetti-one">✦</div><div class="art-confetti confetti-two">✳</div>
-        <div class="art-caption">um gostinho<br />de conquista</div>
+      <div class="hero-art" aria-label="Pastel, coxinha e refrigerante">
+        <span class="hero-food hero-pastel" aria-hidden="true">🥟</span>
+        <span class="hero-food hero-coxinha" aria-hidden="true">🍗</span>
+        <span class="hero-food hero-soda" aria-hidden="true">🥤</span>
+        <span class="hero-stamp">3MCN<br />✦</span>
       </div>
     </section>
 
     <section class="menu-section" id="cardapio" aria-labelledby="menu-title">
       <div class="section-heading">
-        <div><p class="eyebrow">Escolha seus favoritos</p><h2 id="menu-title">Nosso cardápio</h2></div>
-        <p>Cada pedido deixa nossa formatura<br class="desktop-break" /> um pouquinho mais perto.</p>
+        <div><p class="eyebrow">Feito pela turma, pedido por você</p><h2 id="menu-title">O que vai ser hoje?</h2></div>
+        <p>Pastel, coxinha e refrigerante.<br class="desktop-break" /> Seu pedido fortalece a 3MCN.</p>
       </div>
       <div id="product-list"></div>
     </section>

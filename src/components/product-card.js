@@ -1,6 +1,7 @@
 const currency = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 
 export function renderProductCard(product) {
+  const startingPrice = Math.min(...product.variants.filter((variant) => variant.available).map((variant) => variant.price));
   const options = product.variants.map((variant) => `
     <option value="${variant.id}" ${variant.available ? "" : "disabled"}>
       ${variant.label} · ${currency.format(variant.price)}${variant.available ? "" : " (esgotado)"}
@@ -16,6 +17,7 @@ export function renderProductCard(product) {
       <div class="product-info">
         <div class="product-title-row"><h3>${product.name}</h3><span class="product-spark" aria-hidden="true">✳</span></div>
         <p>${product.description}</p>
+        <div class="starting-price"><span>A partir de</span><strong>${currency.format(startingPrice)}</strong></div>
         <label class="field-label" for="variant-${product.id}">Escolha uma opção</label>
         <select id="variant-${product.id}" class="variant-select" data-variant-select="${product.id}" ${soldOut ? "disabled" : ""}>${options}</select>
         <div class="product-actions">
