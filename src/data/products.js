@@ -6,8 +6,8 @@ export const products = [
     category: "Salgados",
     name: "Coxinha",
     description: "Massa douradinha e recheio de frango bem temperado.",
-    image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85",
-    imageAlt: "Salgado dourado servido quentinho",
+    image: "./public/images/coxinha.png",
+    imageAlt: "Coxinha dourada, fotografada sobre fundo branco",
     available: true,
     variants: [
       { id: "frango-un", label: "Frango · unidade", price: 6, available: true },
@@ -20,8 +20,8 @@ export const products = [
     category: "Salgados",
     name: "Pastel",
     description: "Crocante, preparado com recheio caprichado.",
-    image: "https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=900&q=85",
-    imageAlt: "Pastel dourado e crocante",
+    image: "./public/images/pastel.png",
+    imageAlt: "Pastéis dourados servidos em um prato",
     available: true,
     variants: [
       { id: "carne", label: "Carne · unidade", price: 9, available: true },
