@@ -17,6 +17,8 @@
 .cart-total-row strong { font-family: "Fraunces", serif; font-size: 25px; font-variant-numeric: tabular-nums; }
 .whatsapp-button { width: 100%; color: white; background: #286b4f; }
 .whatsapp-button:hover { background: #1f583f; }
+.whatsapp-button:disabled { opacity: .65; cursor: wait; }
+.checkout-status { color: #a94c31; text-align: center; font-size: 11px; }
 .whatsapp-icon { font-size: 18px; }
 .pickup-note { margin: 11px 0 0; color: var(--muted); text-align: center; font-size: 10px; line-height: 1.5; }
 .empty-cart { display: grid; justify-items: center; padding: 26px 10px; text-align: center; }

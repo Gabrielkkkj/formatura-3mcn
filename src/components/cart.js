@@ -1,12 +1,13 @@
-import { storeConfig } from "../config.js";
+import { storeConfig } from "../config.js?v=db1";
 
 const currency = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 
-function makeWhatsAppUrl(lines, total) {
+function makeWhatsAppUrl(lines, total, orderId = null) {
   const orderLines = lines.map(({ product, variant, quantity, lineTotal }) =>
     `• ${product.name} — ${variant.label} | ${quantity}x ${currency.format(lineTotal)}`);
   const message = [
     `Olá! Quero fazer um pedido para ajudar a Formatura ${storeConfig.className}.`,
+    ...(orderId ? [`Pedido registrado: ${orderId}`] : []),
     "",
     ...orderLines,
     "",
@@ -37,7 +38,7 @@ function renderLine(line) {
     </li>`;
 }
 
-export function renderCart(container, cart) {
+export function renderCart(container, cart, onCheckout = async () => null) {
   const lines = cart.getLines();
   const total = cart.getTotal();
   const isEmpty = lines.length === 0;
@@ -54,9 +55,10 @@ export function renderCart(container, cart) {
           ? `<div class="empty-cart"><strong>Seu pedido está vazio.</strong><p>Escolha um item do cardápio para começar.</p><a href="#cardapio">Ver cardápio</a></div>`
           : `<ul class="cart-lines">${lines.map(renderLine).join("")}</ul>
              <div class="cart-total-row"><span>Total do pedido</span><strong>${currency.format(total)}</strong></div>
-             <a class="button whatsapp-button" href="${makeWhatsAppUrl(lines, total)}" target="_blank" rel="noopener noreferrer">
-               <span class="whatsapp-icon" aria-hidden="true">◉</span> Finalizar pedido pelo WhatsApp <span aria-hidden="true">↗</span>
-             </a>
+             <button class="button whatsapp-button" type="button" data-checkout>
+               Finalizar pedido pelo WhatsApp <span aria-hidden="true">↗</span>
+             </button>
+             <p class="checkout-status" aria-live="polite"></p>
              <p class="pickup-note">${storeConfig.pickupMessage}</p>`}
       </div>
     </div>`;
@@ -71,6 +73,24 @@ export function renderCart(container, cart) {
     const [productId, variantId] = removeButton.dataset.removeItem.split("::");
     cart.remove(productId, variantId);
     renderCart(container, cart);
+  });
+
+  container.addEventListener("click", async (event) => {
+    const checkoutButton = event.target.closest("[data-checkout]");
+    if (!checkoutButton) return;
+
+    const status = container.querySelector(".checkout-status");
+    checkoutButton.disabled = true;
+    checkoutButton.textContent = "Registrando pedido…";
+    try {
+      const currentLines = cart.getLines();
+      const orderId = await onCheckout(currentLines);
+      window.location.href = makeWhatsAppUrl(currentLines, cart.getTotal(), orderId);
+    } catch (error) {
+      status.textContent = "Não foi possível registrar no banco. Confira sua conexão e tente novamente.";
+      checkoutButton.disabled = false;
+      checkoutButton.innerHTML = "Tentar finalizar novamente <span aria-hidden=\"true\">↗</span>";
+    }
   });
 
   container.addEventListener("change", (event) => {

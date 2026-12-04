@@ -5,4 +5,7 @@ export const storeConfig = {
   // Troque pelo WhatsApp da turma, com código do país e DDD. Ex.: 5511999999999
   whatsappNumber: "5511999999999",
   pickupMessage: "Combine a retirada do seu pedido com a turma pelo WhatsApp.",
+  // URL e chave pública do Supabase. Deixe vazios para usar o catálogo local.
+  supabaseUrl: "",
+  supabaseAnonKey: "",
 };

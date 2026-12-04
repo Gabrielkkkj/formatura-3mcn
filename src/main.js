@@ -1,9 +1,10 @@
-import { storeConfig } from "./config.js?v=578bce6";
-import { renderHeader } from "./components/header.js?v=578bce6";
-import { products } from "./data/products.js?v=578bce6";
-import { renderProductList } from "./components/product-list.js?v=578bce6";
-import { renderCart } from "./components/cart.js?v=578bce6";
-import { createCartState } from "./order/cart-state.js?v=578bce6";
+import { storeConfig } from "./config.js?v=db1";
+import { renderHeader } from "./components/header.js?v=db1";
+import { products as fallbackProducts } from "./data/products.js?v=db1";
+import { renderProductList } from "./components/product-list.js?v=db1";
+import { renderCart } from "./components/cart.js?v=db1";
+import { createCartState } from "./order/cart-state.js?v=db1";
+import { loadCatalog, saveOrder } from "./database/supabase.js?v=db1";
 
 const app = document.querySelector("#app");
 
@@ -39,25 +40,37 @@ app.innerHTML = `
   <footer class="site-footer"><span>Formatura ${storeConfig.className}</span><span>Feito pela turma 3MCN</span></footer>
 `;
 
-const cart = createCartState(products);
-const cartRoot = document.querySelector("#cart-root");
-renderCart(cartRoot, cart);
-renderProductList(document.querySelector("#product-list"), products, (item) => {
-  cart.add(item);
-  renderCart(cartRoot, cart);
-});
+async function startStore() {
+  let products = fallbackProducts;
+  try {
+    products = await loadCatalog() || fallbackProducts;
+  } catch (error) {
+    console.error(error);
+  }
 
-if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll(".hero, .menu-section, .cart-section, .product-card").forEach((element) => {
-    element.classList.add("reveal");
-    revealObserver.observe(element);
+  const cart = createCartState(products);
+  const cartRoot = document.querySelector("#cart-root");
+  const refreshCart = () => renderCart(cartRoot, cart, saveOrder);
+  refreshCart();
+  renderProductList(document.querySelector("#product-list"), products, (item) => {
+    cart.add(item);
+    refreshCart();
   });
+
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".hero, .menu-section, .cart-section, .product-card").forEach((element) => {
+      element.classList.add("reveal");
+      revealObserver.observe(element);
+    });
+  }
 }
+
+startStore();
