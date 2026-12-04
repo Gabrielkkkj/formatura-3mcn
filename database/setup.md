@@ -9,6 +9,8 @@ O site publicado no GitHub Pages é estático. Este arquivo SQL cria o catálogo
 3. Cole e execute `database/schema.sql`.
 4. Em **Project Settings → API**, copie a **Project URL** e a **publishable key** (ou a chave `anon` legada). Essa chave pode ficar no site; nunca use `service_role` no navegador.
 5. Cole esses dois valores em `src/config.js`.
+6. Crie uma conta administrativa em **Authentication → Users**. Copie seu UUID e execute: `insert into public.admin_users (user_id) values ('UUID_DO_USUARIO');`.
+7. Acesse `/admin/` e entre com essa conta.
 
 O catálogo continua usando os dados locais até que a URL e a chave sejam configuradas. Com a conexão ativa, produtos e variações vêm do banco e os pedidos são gravados antes de abrir o WhatsApp.
 

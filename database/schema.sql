@@ -52,10 +52,16 @@ create table if not exists public.order_items (
   line_total numeric(10,2) generated always as (quantity * unit_price) stored
 );
 
+create table if not exists public.admin_users (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+
 alter table public.products enable row level security;
 alter table public.product_variants enable row level security;
 alter table public.orders enable row level security;
 alter table public.order_items enable row level security;
+alter table public.admin_users enable row level security;
 
 drop policy if exists "Public can read catalog" on public.products;
 create policy "Public can read catalog" on public.products
@@ -67,6 +73,28 @@ create policy "Public can read variants" on public.product_variants
 
 grant select on public.products, public.product_variants to anon, authenticated;
 revoke insert, update, delete on public.products, public.product_variants, public.orders, public.order_items from anon, authenticated;
+
+create or replace function public.is_store_admin()
+returns boolean language sql stable security definer set search_path = public, pg_temp
+as $$ select exists(select 1 from public.admin_users where user_id = auth.uid()); $$;
+
+drop policy if exists "Admin can read own role" on public.admin_users;
+create policy "Admin can read own role" on public.admin_users for select to authenticated using (user_id = auth.uid());
+drop policy if exists "Admins manage catalog" on public.products;
+create policy "Admins manage catalog" on public.products for all to authenticated using (public.is_store_admin()) with check (public.is_store_admin());
+drop policy if exists "Admins manage variants" on public.product_variants;
+create policy "Admins manage variants" on public.product_variants for all to authenticated using (public.is_store_admin()) with check (public.is_store_admin());
+drop policy if exists "Admins read orders" on public.orders;
+create policy "Admins read orders" on public.orders for select to authenticated using (public.is_store_admin());
+drop policy if exists "Admins update orders" on public.orders;
+create policy "Admins update orders" on public.orders for update to authenticated using (public.is_store_admin()) with check (public.is_store_admin());
+drop policy if exists "Admins read order items" on public.order_items;
+create policy "Admins read order items" on public.order_items for select to authenticated using (public.is_store_admin());
+grant select, insert, update, delete on public.products, public.product_variants to authenticated;
+grant select, update on public.orders to authenticated;
+grant select on public.order_items, public.admin_users to authenticated;
+revoke all on function public.is_store_admin() from public;
+grant execute on function public.is_store_admin() to authenticated;
 
 -- Não há escrita direta nas tabelas de pedidos. A função abaixo valida o catálogo
 -- e calcula os preços no banco antes de gravar um pedido.
