@@ -15,7 +15,7 @@ export function renderProductCard(product) {
         ${soldOut ? '<span class="availability-badge">Esgotado</span>' : `<span class="category-badge">${product.category}</span>`}
       </div>
       <div class="product-info">
-        <div class="product-title-row"><h3>${product.name}</h3><span class="product-spark" aria-hidden="true">✳</span></div>
+        <div class="product-title-row"><h3>${product.name}</h3></div>
         <p>${product.description}</p>
         <div class="starting-price"><span>A partir de</span><strong>${currency.format(startingPrice)}</strong></div>
         <label class="field-label" for="variant-${product.id}">Escolha uma opção</label>

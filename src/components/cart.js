@@ -51,7 +51,7 @@ export function renderCart(container, cart) {
       </div>
       <div class="cart-panel ${isEmpty ? "is-empty" : ""}">
         ${isEmpty
-          ? `<div class="empty-cart"><span aria-hidden="true">✦</span><strong>Seu carrinho está esperando por você.</strong><p>Escolha seus favoritos no cardápio e eles aparecem aqui.</p><a href="#cardapio">Ver cardápio ↓</a></div>`
+          ? `<div class="empty-cart"><strong>Seu pedido está vazio.</strong><p>Escolha um item do cardápio para começar.</p><a href="#cardapio">Ver cardápio</a></div>`
           : `<ul class="cart-lines">${lines.map(renderLine).join("")}</ul>
              <div class="cart-total-row"><span>Total do pedido</span><strong>${currency.format(total)}</strong></div>
              <a class="button whatsapp-button" href="${makeWhatsAppUrl(lines, total)}" target="_blank" rel="noopener noreferrer">

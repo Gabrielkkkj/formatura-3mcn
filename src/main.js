@@ -12,23 +12,22 @@ app.innerHTML = `
   <main>
     <section class="hero" id="inicio" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span></span> Formatura ${storeConfig.className}</p>
-        <h1 id="hero-title">${storeConfig.message}</h1>
-        <p class="hero-message">Escolha seus favoritos e ajude a nossa turma a chegar lá.</p>
-        <a class="button button-primary" href="#cardapio">Ver cardápio <span aria-hidden="true">↓</span></a>
+        <p class="eyebrow">Formatura ${storeConfig.className}</p>
+        <h1 id="hero-title">Pastel, coxinha e refrigerante para apoiar nossa formatura.</h1>
+        <p class="hero-message">Faça seu pedido. Cada compra ajuda a turma 3MCN.</p>
+        <a class="button button-primary" href="#cardapio">Ver cardápio</a>
       </div>
-      <div class="hero-art" aria-label="Pastel, coxinha e refrigerante">
-        <span class="hero-food hero-pastel" aria-hidden="true">🥟</span>
-        <span class="hero-food hero-coxinha" aria-hidden="true">🍗</span>
-        <span class="hero-food hero-soda" aria-hidden="true">🥤</span>
-        <span class="hero-stamp">3MCN<br />✦</span>
+      <div class="hero-art" aria-label="Produtos do cardápio">
+        <p>Cardápio da turma</p>
+        <ol><li>Pastel</li><li>Coxinha</li><li>Refrigerante</li></ol>
+        <span>Retirada a combinar pelo WhatsApp</span>
       </div>
     </section>
 
     <section class="menu-section" id="cardapio" aria-labelledby="menu-title">
       <div class="section-heading">
-        <div><p class="eyebrow">Feito pela turma, pedido por você</p><h2 id="menu-title">O que vai ser hoje?</h2></div>
-        <p>Pastel, coxinha e refrigerante.<br class="desktop-break" /> Seu pedido fortalece a 3MCN.</p>
+        <div><p class="eyebrow">Cardápio 3MCN</p><h2 id="menu-title">Escolha seu pedido</h2></div>
+        <p>Três opções para ajudar a formatura.<br class="desktop-break" /> Preços e sabores abaixo.</p>
       </div>
       <div id="product-list"></div>
     </section>
@@ -37,7 +36,7 @@ app.innerHTML = `
       <div id="cart-root"></div>
     </section>
   </main>
-  <footer class="site-footer"><span>Formatura ${storeConfig.className}</span><span>Feito com carinho e espírito de turma ✦</span></footer>
+  <footer class="site-footer"><span>Formatura ${storeConfig.className}</span><span>Feito pela turma 3MCN</span></footer>
 `;
 
 const cart = createCartState(products);
@@ -47,3 +46,18 @@ renderProductList(document.querySelector("#product-list"), products, (item) => {
   cart.add(item);
   renderCart(cartRoot, cart);
 });
+
+if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".hero, .menu-section, .cart-section, .product-card").forEach((element) => {
+    element.classList.add("reveal");
+    revealObserver.observe(element);
+  });
+}
