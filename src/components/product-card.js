@@ -1,22 +1,23 @@
 const currency = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+import { escapeHtml } from "../security/html.js?v=secure1";
 
 export function renderProductCard(product) {
   const startingPrice = Math.min(...product.variants.filter((variant) => variant.available).map((variant) => variant.price));
   const options = product.variants.map((variant) => `
     <option value="${variant.id}" ${variant.available ? "" : "disabled"}>
-      ${variant.label} · ${currency.format(variant.price)}${variant.available ? "" : " (esgotado)"}
+      ${escapeHtml(variant.label)} · ${currency.format(variant.price)}${variant.available ? "" : " (esgotado)"}
     </option>`).join("");
   const soldOut = !product.available || !product.variants.some((variant) => variant.available);
 
   return `
     <article class="product-card ${soldOut ? "is-sold-out" : ""}">
       <div class="product-photo-wrap">
-        <img class="product-photo" src="${product.image}" alt="${product.imageAlt}" loading="lazy" />
+        <img class="product-photo" src="${escapeHtml(product.image)}" alt="${escapeHtml(product.imageAlt)}" loading="lazy" />
         ${soldOut ? '<span class="availability-badge">Esgotado</span>' : `<span class="category-badge">${product.category}</span>`}
       </div>
       <div class="product-info">
-        <div class="product-title-row"><h3>${product.name}</h3></div>
-        <p>${product.description}</p>
+        <div class="product-title-row"><h3>${escapeHtml(product.name)}</h3></div>
+        <p>${escapeHtml(product.description)}</p>
         <div class="starting-price"><span>A partir de</span><strong>${currency.format(startingPrice)}</strong></div>
         <label class="field-label" for="variant-${product.id}">Escolha uma opção</label>
         <select id="variant-${product.id}" class="variant-select" data-variant-select="${product.id}" ${soldOut ? "disabled" : ""}>${options}</select>

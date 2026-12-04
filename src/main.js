@@ -1,10 +1,10 @@
-import { storeConfig } from "./config.js?v=db1";
-import { renderHeader } from "./components/header.js?v=db1";
-import { products as fallbackProducts } from "./data/products.js?v=db1";
-import { renderProductList } from "./components/product-list.js?v=db1";
-import { renderCart } from "./components/cart.js?v=db1";
-import { createCartState } from "./order/cart-state.js?v=db1";
-import { loadCatalog, saveOrder } from "./database/supabase.js?v=db1";
+import { storeConfig } from "./config.js?v=pay2";
+import { renderHeader } from "./components/header.js?v=pay2";
+import { products as fallbackProducts } from "./data/products.js?v=pay2";
+import { renderProductList } from "./components/product-list.js?v=pay2";
+import { renderCart } from "./components/cart.js?v=pay2";
+import { createCartState } from "./order/cart-state.js?v=pay2";
+import { loadCatalog, saveOrder } from "./database/supabase.js?v=pay2";
 
 const app = document.querySelector("#app");
 
@@ -74,3 +74,11 @@ async function startStore() {
 }
 
 startStore();
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch((error) => {
+      console.error("Não foi possível ativar o modo offline.", error);
+    });
+  });
+}
