@@ -1,4 +1,4 @@
-import { storeConfig } from "../config.js?v=pay2";
+import { storeConfig } from "../config.js?v=supa1";
 import { escapeHtml } from "../security/html.js?v=secure1";
 import { downloadReceipt } from "../../pagamentos/comprovante.js?v=secure1";
 

@@ -1,4 +1,4 @@
-import { storeConfig } from "../config.js?v=pay2";
+import { storeConfig } from "../config.js?v=supa1";
 
 function getApiSettings() {
   const url = storeConfig.supabaseUrl.replace(/\/$/, "");

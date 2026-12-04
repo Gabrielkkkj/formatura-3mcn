@@ -1,10 +1,10 @@
-import { storeConfig } from "./config.js?v=pay2";
-import { renderHeader } from "./components/header.js?v=pay2";
-import { products as fallbackProducts } from "./data/products.js?v=pay2";
-import { renderProductList } from "./components/product-list.js?v=pay2";
-import { renderCart } from "./components/cart.js?v=pay2";
-import { createCartState } from "./order/cart-state.js?v=pay2";
-import { loadCatalog, saveOrder } from "./database/supabase.js?v=pay2";
+import { storeConfig } from "./config.js?v=supa1";
+import { renderHeader } from "./components/header.js?v=supa1";
+import { products as fallbackProducts } from "./data/products.js?v=supa1";
+import { renderProductList } from "./components/product-list.js?v=supa1";
+import { renderCart } from "./components/cart.js?v=supa1";
+import { createCartState } from "./order/cart-state.js?v=supa1";
+import { loadCatalog, saveOrder } from "./database/supabase.js?v=supa1";
 
 const app = document.querySelector("#app");
 

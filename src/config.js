@@ -7,7 +7,7 @@ export const storeConfig = {
   // Chave Pix da turma. Ela será pública no site.
   pixKey: "21818498707",
   pickupMessage: "Combine a retirada do seu pedido com a turma pelo WhatsApp.",
-  // URL e chave pública do Supabase. Deixe vazios para usar o catálogo local.
-  supabaseUrl: "",
-  supabaseAnonKey: "",
+  // Chave Publishable, própria para o navegador. Nunca use Secret/service_role aqui.
+  supabaseUrl: "https://qdxpdanyjciwannjaffl.supabase.co",
+  supabaseAnonKey: "sb_publishable_KSLd-dlYhMpmvJiDvofwhA_4qrlw-MW",
 };
