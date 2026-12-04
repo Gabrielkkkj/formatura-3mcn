@@ -1,9 +1,9 @@
-import { storeConfig } from "./config.js";
-import { renderHeader } from "./components/header.js";
-import { products } from "./data/products.js";
-import { renderProductList } from "./components/product-list.js";
-import { renderCart } from "./components/cart.js";
-import { createCartState } from "./order/cart-state.js";
+import { storeConfig } from "./config.js?v=578bce6";
+import { renderHeader } from "./components/header.js?v=578bce6";
+import { products } from "./data/products.js?v=578bce6";
+import { renderProductList } from "./components/product-list.js?v=578bce6";
+import { renderCart } from "./components/cart.js?v=578bce6";
+import { createCartState } from "./order/cart-state.js?v=578bce6";
 
 const app = document.querySelector("#app");
 

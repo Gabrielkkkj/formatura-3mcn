@@ -1,4 +1,4 @@
-import { renderProductCard } from "./product-card.js";
+import { renderProductCard } from "./product-card.js?v=578bce6";
 
 export function renderProductList(container, products, onAdd) {
   const categories = [...new Set(products.map((product) => product.category))];
